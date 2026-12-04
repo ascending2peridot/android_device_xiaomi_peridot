@@ -24,7 +24,6 @@ $(call inherit-product-if-exists, vendor/extras/bcr/prebuilts/prebuilts.mk)
 
 # Evolution X
 EVO_BUILD_TYPE := Unofficial
-TARGET_BOOT_ANIMATION_RES := 1080
 PRODUCT_NO_CAMERA := true
 TARGET_HAS_UDFPS := true
 TARGET_SUPPORTS_QUICK_TAP := true
