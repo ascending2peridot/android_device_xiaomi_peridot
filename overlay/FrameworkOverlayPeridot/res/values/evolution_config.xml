@@ -11,4 +11,7 @@
     <!-- Path to fast charging status file to detect whether an oem fast charger is active -->
     <string name="config_oemFastChargerStatusPath" translatable="false">/sys/class/qcom-battery/fastchg_mode</string>
 
+    <!-- Smart 5G -->
+    <bool name="config_supportSmart5G">true</bool>
+
 </resources>
