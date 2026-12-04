@@ -21,7 +21,7 @@ $(call inherit-product-if-exists, vendor/xiaomi/peridot-extra/config.mk)
 # Evolution X
 EVO_BUILD_TYPE := Unofficial
 TARGET_BOOT_ANIMATION_RES := 1080
-TARGET_BUILD_APERTURE_CAMERA := false
+PRODUCT_NO_CAMERA := true
 TARGET_HAS_UDFPS := true
 TARGET_INCLUDE_ACCORD := false
 TARGET_SUPPORTS_QUICK_TAP := false
