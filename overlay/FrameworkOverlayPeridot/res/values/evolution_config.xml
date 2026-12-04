@@ -14,4 +14,7 @@
     <!-- Smart 5G -->
     <bool name="config_supportSmart5G">true</bool>
 
+    <!-- Defines custom OEM proximity sensor for pocket detection -->
+    <string name="config_pocketJudgeVendorProximitySensorName" translatable="false">xiaomi.sensor.oem_pocket</string>
+
 </resources>
