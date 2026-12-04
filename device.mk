@@ -321,7 +321,6 @@ PRODUCT_COPY_FILES += \
 PRODUCT_PACKAGES += \
     ApertureOverlayPeridot \
     CarrierConfigOverlayPeridot \
-    CustomSettingsOverlayPeridot \
     FrameworkOverlayPeridot \
     NfcOverlayPeridot \
     SecureElementOverlayPeridot \

@@ -8,20 +8,26 @@
 $(call inherit-product, $(SRC_TARGET_DIR)/product/core_64_bit_only.mk)
 $(call inherit-product, $(SRC_TARGET_DIR)/product/full_base_telephony.mk)
 
-# Inherit some common PixelOS stuff.
-$(call inherit-product, vendor/custom/config/common_full_phone.mk)
+# Inherit some common Evolution X stuff.
+$(call inherit-product, vendor/lineage/config/common_full_phone.mk)
 TARGET_SCREEN_WIDTH := 1080
 
 # Inherit from peridot device
 $(call inherit-product, device/xiaomi/peridot/device.mk)
 
 # Inherit some goodies stuff
-$(call inherit-product, vendor/xiaomi/peridot-extra/config.mk)
+$(call inherit-product-if-exists, vendor/xiaomi/peridot-extra/config.mk)
 
-# Quick Tap
+# Evolution X
+EVO_BUILD_TYPE := Unofficial
+TARGET_BOOT_ANIMATION_RES := 1080
+TARGET_BUILD_APERTURE_CAMERA := false
+TARGET_HAS_UDFPS := true
+TARGET_INCLUDE_ACCORD := false
 TARGET_SUPPORTS_QUICK_TAP := false
+PERF_ANIM_OVERRIDE := true
 
-PRODUCT_NAME := custom_peridot
+PRODUCT_NAME := lineage_peridot
 PRODUCT_DEVICE := peridot
 PRODUCT_MANUFACTURER := Xiaomi
 PRODUCT_BRAND := POCO

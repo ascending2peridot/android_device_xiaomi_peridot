@@ -172,7 +172,7 @@ TARGET_KERNEL_EXT_MODULES := \
     nxp/opensource/driver
 
 # NotGameTurbo
-include packages/apps/NotGameTurbo/BoardConfig.mk
+-include packages/apps/NotGameTurbo/BoardConfig.mk
 
 # Partitions
 -include vendor/lineage/config/BoardConfigReservedSize.mk
