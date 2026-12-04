@@ -19,6 +19,9 @@ $(call inherit-product, device/xiaomi/peridot/device.mk)
 # Inherit some goodies stuff
 $(call inherit-product-if-exists, vendor/xiaomi/peridot-extra/config.mk)
 
+# Basic Call Recorder
+$(call inherit-product-if-exists, vendor/extras/bcr/prebuilts/prebuilts.mk)
+
 # Evolution X
 EVO_BUILD_TYPE := Unofficial
 TARGET_BOOT_ANIMATION_RES := 1080
