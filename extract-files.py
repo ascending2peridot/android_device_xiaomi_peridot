@@ -4,6 +4,8 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 
+import subprocess
+
 from extract_utils.fixups_blob import (
     BlobFixupCtx,
     File,
@@ -60,6 +62,94 @@ def blob_fixup_graphic_buffer_size(
             with open(file_path, 'rb+') as f:
                 f.seek(int(offset[:-1], 16))
                 f.write(b'\x00\xa6\x81\x52')  # AArch64 mov w0, #0xd30
+
+
+THERMAL_AES_KEY_HEX = b'thermalopenssl.h'.hex()
+
+THERMAL_CURVE4_MONITOR_BAT = '\n'.join([
+    'algo_type\tmonitor',
+    'sensor\tVIRTUAL-SENSOR0',
+    'device\tbattery',
+    'polling\t2000',
+    'trig\t44500\t46500\t48000\t49500\t51000',
+    'clr\t43000\t45000\t47000\t48500\t50000',
+    'target\t500\t900\t1200\t1400\t1500',
+])
+
+THERMAL_CURVE4_SIC_BAT = '\n'.join([
+    'algo_type\tsic',
+    'sensor\tVIRTUAL-SENSOR0',
+    'device\tthermal_fcc_override',
+    'polling\t2000',
+    'proportion\t0',
+    'trig\t15000\t44000\t44500\t46500\t48000\t49500\t51000\t52500',
+    'clr\t14000\t42500\t43000\t45000\t46500\t48000\t49500\t51000',
+    'target\t0\t44000\t45500\t47200\t48500\t50000\t51500\t52500',
+    'ks\t0\t0\t6500000\t6300000\t6000000\t6000000\t6000000\t6000000',
+    'ki\t0\t0\t100000\t100000\t100000\t100000\t100000\t100000',
+    'kc\t0\t0\t0\t0\t0\t0\t0\t0',
+    'max\t22000\t22000\t15600\t9000\t4500\t1500\t800\t500',
+    'min\t22000\t22000\t7000\t4500\t2500\t1500\t800\t500',
+])
+
+
+def blob_fixup_thermal_curve4(
+    ctx: BlobFixupCtx,
+    file: File,
+    file_path: str,
+    *args,
+    **kwargs,
+):
+    with open(file_path, 'rb') as f:
+        encrypted = f.read()
+
+    plain = subprocess.run(
+        [
+            'openssl',
+            'enc',
+            '-aes-128-cbc',
+            '-d',
+            '-K',
+            THERMAL_AES_KEY_HEX,
+            '-iv',
+            THERMAL_AES_KEY_HEX,
+        ],
+        input=encrypted,
+        capture_output=True,
+        check=True,
+    ).stdout.decode('latin1')
+
+    patched_sections = []
+    for sec in plain.strip().split('\n\n'):
+        lines = sec.splitlines()
+        if not lines:
+            continue
+        header = lines[0]
+        if 'algo_type\tmonitor' in lines and 'device\tbattery' in lines:
+            patched_sections.append(f'{header}\n{THERMAL_CURVE4_MONITOR_BAT}')
+        elif 'algo_type\tsic' in lines and 'device\tthermal_fcc_override' in lines:
+            patched_sections.append(f'{header}\n{THERMAL_CURVE4_SIC_BAT}')
+        else:
+            patched_sections.append(sec)
+
+    new_plain = ('\n\n'.join(patched_sections) + '\n').encode('latin1')
+    new_encrypted = subprocess.run(
+        [
+            'openssl',
+            'enc',
+            '-aes-128-cbc',
+            '-K',
+            THERMAL_AES_KEY_HEX,
+            '-iv',
+            THERMAL_AES_KEY_HEX,
+        ],
+        input=new_plain,
+        capture_output=True,
+        check=True,
+    ).stdout
+
+    with open(file_path, 'wb') as f:
+        f.write(new_encrypted)
 
 
 def lib_fixup_odm_suffix(lib: str, partition: str, *args, **kwargs):
@@ -163,6 +253,31 @@ blob_fixups: blob_fixups_user_type = {
             'libtinyxml2.so',
             'libtinyxml2-v34.so'
     ),
+    (
+        'odm/etc/thermal-4k.conf',
+        'odm/etc/thermal-arvr.conf',
+        'odm/etc/thermal-camera.conf',
+        'odm/etc/thermal-cclassvideo.conf',
+        'odm/etc/thermal-cgame.conf',
+        'odm/etc/thermal-class0.conf',
+        'odm/etc/thermal-highfps.conf',
+        'odm/etc/thermal-hp-mgame.conf',
+        'odm/etc/thermal-hp-normal.conf',
+        'odm/etc/thermal-huanji.conf',
+        'odm/etc/thermal-mgame.conf',
+        'odm/etc/thermal-navigation.conf',
+        'odm/etc/thermal-nolimits.conf',
+        'odm/etc/thermal-normal.conf',
+        'odm/etc/thermal-per-class0.conf',
+        'odm/etc/thermal-per-normal.conf',
+        'odm/etc/thermal-per-video.conf',
+        'odm/etc/thermal-phone.conf',
+        'odm/etc/thermal-tgame.conf',
+        'odm/etc/thermal-video.conf',
+        'odm/etc/thermal-videochat.conf',
+        'odm/etc/thermal-yuanshen.conf',
+    ): blob_fixup()
+        .call(blob_fixup_thermal_curve4),
     (
         'odm/etc/camera/enhance_motiontuning.xml',
         'odm/etc/camera/motiontuning.xml',
