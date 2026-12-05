@@ -357,7 +357,6 @@ blob_fixups: blob_fixups_user_type = {
     (
         'odm/lib64/libaudioroute_ext.so',
         'vendor/lib64/libagm.so',
-        'vendor/lib64/libar-pal.so',
         'vendor/lib64/libkaraokepal.so',
         'vendor/lib64/libmcs.so',
     ): blob_fixup()
@@ -365,6 +364,16 @@ blob_fixups: blob_fixups_user_type = {
             'libaudioroute.so',
             'libaudioroute-v34.so'
     ),
+    'vendor/lib64/libar-pal.so': blob_fixup()
+        .replace_needed(
+            'libaudioroute.so',
+            'libaudioroute-v34.so',
+        )
+        # Skip setAwReValue miid=0 ADSP send on unsupported codenames (peridot has no ADSP Awinic module)
+        .sig_replace(
+            '8b ae ec f2 29 01 0b ca 29 01 0a aa 89 07 00 b5 69 09 88 52',
+            '8b ae ec f2 29 01 0b ca 29 01 0a aa 89 0f 00 b5 69 09 88 52',
+        ),
     'vendor/etc/clstc_config_library.xml': blob_fixup()
         .regex_replace(r'<library>\s*<name>libdolbyclstc[\s\S]*?</library>', ''),
     'vendor/etc/seccomp_policy/atfwd@2.0.policy': blob_fixup()
