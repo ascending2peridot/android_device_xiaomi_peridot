@@ -1796,13 +1796,8 @@ vendor/lib64/libqcodec2_v4l2codec.so
 vendor/lib64/libvideotxr.so
 vendor/lib64/qti.video.utils.videobufferlayout.so
 
-# Mlipay
-odm/bin/mlipayd
-odm/etc/init/vendor.xiaomi.hardware.mlipay-service.rc
-odm/etc/vintf/manifest/manifest_vendor.xiaomi.hardware.mlipay.xml
-odm/lib64/libmlipay.so
+# eSE
 vendor/lib64/libesesbprovision.so
-vendor/lib64/vendor.xiaomi.hardware.mlipay-V1-ndk_platform.so
 
 # NFC
 odm/etc/libnfc-nci.conf:vendor/etc/libnfc-nci.conf
