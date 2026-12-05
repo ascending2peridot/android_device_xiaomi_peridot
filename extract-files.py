@@ -101,16 +101,59 @@ blob_fixups: blob_fixups_user_type = {
             'libtinyxml2.so',
             'libtinyxml2-v34.so',
         )
-        # Demote NotifyCWBBufferDone log priority from ANDROID_LOG_ERROR (6) to ANDROID_LOG_DEBUG (3)
-        .binary_regex_replace(
-            b'\xe2\xfa\xff\xf0\x42\x04\x38\x91\xc0\x00\x80\x52\xf4\x03\x08\xaa\x31\x47\x00\x94',
-            b'\xe2\xfa\xff\xf0\x42\x04\x38\x91\x60\x00\x80\x52\xf4\x03\x08\xaa\x31\x47\x00\x94',
+        # Silence per-cycle CWB log spam (request dump start, handle id, NotifyCWBBufferDone)
+        .sig_replace(
+            '63 f2 40 b9 80 00 80 52 e1 03 16 aa e2 03 17 aa b4 48 00 94',
+            '63 f2 40 b9 80 00 80 52 e1 03 16 aa e2 03 17 aa 1f 20 03 d5',
+        )
+        .sig_replace(
+            'ec 1b 00 b9 eb 13 00 b9 ea 0b 00 b9 e9 03 00 b9 9b 4b 00 94',
+            'ec 1b 00 b9 eb 13 00 b9 ea 0b 00 b9 e9 03 00 b9 1f 20 03 d5',
+        )
+        .sig_replace(
+            'f4 03 08 aa 31 47 00 94 60 2a 40 f9',
+            'f4 03 08 aa 1f 20 03 d5 60 2a 40 f9',
+        ),
+    'odm/lib64/libclient2slpi.notifier.so': blob_fixup()
+        # Silence per-cycle CWB trigger log
+        .sig_replace(
+            '83 42 44 39 e2 ff ff d0 42 84 3c 91 80 00 80 52 e1 03 1f aa c8 04 00 94',
+            '83 42 44 39 e2 ff ff d0 42 84 3c 91 80 00 80 52 e1 03 1f aa 1f 20 03 d5',
+        ),
+    'vendor/bin/hw/vendor.qti.hardware.display.composer-service': blob_fixup()
+        .replace_needed(
+            'libtinyxml2.so',
+            'libtinyxml2-v34.so',
+        )
+        # Silence per-cycle CWB logs (PostBuffer, NotifyCWBStatus, ProcessCWBStatus)
+        .sig_replace(
+            'a1 fd ff 90 21 6c 1c 91 62 fd ff d0 42 c0 2b 91 e0 03 16 aa e3 03 1c 2a 00 01 3f d6',
+            'a1 fd ff 90 21 6c 1c 91 62 fd ff d0 42 c0 2b 91 e0 03 16 aa e3 03 1c 2a 1f 20 03 d5',
+        )
+        .sig_replace(
+            'e0 03 18 aa a1 fa ff d0 21 ec 32 91 82 fa ff d0 42 74 3f 91 e3 03 1b 2a 00 01 3f d6',
+            'e0 03 18 aa a1 fa ff d0 21 ec 32 91 82 fa ff d0 42 74 3f 91 e3 03 1b 2a 1f 20 03 d5',
+        )
+        .sig_replace(
+            '61 fa ff d0 21 58 2a 91 a2 fa ff f0 42 d4 38 91 e0 03 14 aa e3 0f 40 b9 00 01 3f d6',
+            '61 fa ff d0 21 58 2a 91 a2 fa ff f0 42 d4 38 91 e0 03 14 aa e3 0f 40 b9 1f 20 03 d5',
+        ),
+    'vendor/lib64/libsdmcore.so': blob_fixup()
+        # Silence per-cycle CompManager::NotifyCwbDone log
+        .sig_replace(
+            'a1 fc ff b0 21 08 24 91 a2 fc ff d0 42 a0 38 91 e0 03 17 aa e3 03 14 2a 00 01 3f d6',
+            'a1 fc ff b0 21 08 24 91 a2 fc ff d0 42 a0 38 91 e0 03 17 aa e3 03 14 2a 1f 20 03 d5',
+        ),
+    'vendor/lib64/libsdmdal.so': blob_fixup()
+        # Silence per-cycle HWDeviceDRM::SetupConcurrentWriteback teardown log
+        .sig_replace(
+            '41 fe ff b0 21 e4 27 91 42 fe ff d0 42 18 00 91 e0 03 13 aa 00 01 3f d6',
+            '41 fe ff b0 21 e4 27 91 42 fe ff d0 42 18 00 91 e0 03 13 aa 1f 20 03 d5',
         ),
     (
         'odm/lib64/camera/plugins/com.xiaomi.plugin.anchor.so',
         'odm/lib64/com.qti.feature2.anchorsync.so',
         'odm/lib64/hw/displayfeature.default.so',
-        'vendor/bin/hw/vendor.qti.hardware.display.composer-service',
         'vendor/lib64/libaudiocloudctrl.so',
         'vendor/lib64/libdpps.so',
         'vendor/lib64/liblearningmodule.so',
