@@ -28,15 +28,15 @@ SensorNotifier::~SensorNotifier() {
 
 Result SensorNotifier::initializeSensorQueue(std::string typeAsString, bool wakeup,
                                              sp<IEventQueueCallback> callback) {
-    Result res;
+    Result res = Result::UNKNOWN_ERROR;
     std::vector<SensorInfo> sensorList;
 
-    mManager->getSensorList([&sensorList, &res](const auto& l, auto r) {
+    auto status = mManager->getSensorList([&sensorList, &res](const auto& l, auto r) {
         sensorList = l;
         res = r;
     });
-    if (res != Result::OK) {
-        LOG(ERROR) << "failed to get sensors list";
+    if (!status.isOk() || res != Result::OK) {
+        LOG(ERROR) << "failed to get sensors list: " << status.description();
         return res;
     }
     auto it = std::find_if(sensorList.begin(), sensorList.end(),
@@ -52,12 +52,13 @@ Result SensorNotifier::initializeSensorQueue(std::string typeAsString, bool wake
         return Result::NOT_EXIST;
     }
 
-    mManager->createEventQueue(callback, [this, &res](const auto& q, auto r) {
+    res = Result::UNKNOWN_ERROR;
+    status = mManager->createEventQueue(callback, [this, &res](const auto& q, auto r) {
         this->mQueue = q;
         res = r;
     });
-    if (res != Result::OK) {
-        LOG(ERROR) << "failed to create event queue";
+    if (!status.isOk() || res != Result::OK) {
+        LOG(ERROR) << "failed to create event queue: " << status.description();
         return res;
     }
 
@@ -81,6 +82,9 @@ void SensorNotifier::deactivate() {
         mThread.join();
     }
     if (mQueue != nullptr) {
-        mQueue->disableSensor(mSensorHandle);
+        auto ret = mQueue->disableSensor(mSensorHandle);
+        if (!ret.isOk()) {
+            LOG(DEBUG) << "failed to disable sensor: " << ret.description();
+        }
     }
 }
