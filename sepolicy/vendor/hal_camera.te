@@ -6,6 +6,7 @@ allow hal_camera fwk_sensor_hwservice:hwservice_manager find;
 allow hal_camera system_server:binder { call transfer };
 allow hal_camera system_server:binder transfer;
 allow hal_camera system_server:fd *;
+binder_call(hal_camera_default, platform_app_all)
 allow hal_camera_default sysfs_wake_lock:file { open read write };
 allow hal_camera_default self:process execmem;
 allow hal_camera_default self:capability ipc_lock;
