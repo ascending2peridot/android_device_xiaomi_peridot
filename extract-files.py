@@ -96,8 +96,17 @@ blob_fixups: blob_fixups_user_type = {
             'libprotobuf-cpp-full.so',
             'libprotobuf-cpp-full-21.7.so'
     ),
+    'odm/bin/hw/vendor.xiaomi.sensor.citsensorservice.aidl': blob_fixup()
+        .replace_needed(
+            'libtinyxml2.so',
+            'libtinyxml2-v34.so',
+        )
+        # Demote NotifyCWBBufferDone log priority from ANDROID_LOG_ERROR (6) to ANDROID_LOG_DEBUG (3)
+        .binary_regex_replace(
+            b'\xe2\xfa\xff\xf0\x42\x04\x38\x91\xc0\x00\x80\x52\xf4\x03\x08\xaa\x31\x47\x00\x94',
+            b'\xe2\xfa\xff\xf0\x42\x04\x38\x91\x60\x00\x80\x52\xf4\x03\x08\xaa\x31\x47\x00\x94',
+        ),
     (
-        'odm/bin/hw/vendor.xiaomi.sensor.citsensorservice.aidl',
         'odm/lib64/camera/plugins/com.xiaomi.plugin.anchor.so',
         'odm/lib64/com.qti.feature2.anchorsync.so',
         'odm/lib64/hw/displayfeature.default.so',
