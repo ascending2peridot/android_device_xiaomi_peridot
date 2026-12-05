@@ -32,7 +32,7 @@ vendor.wv.oemcrypto.debug.enable_prov40=true
 ro.vendor.qti.va_odm.support=1
 
 # Graphics
-debug.sf.set_idle_timer_ms=1100
+debug.sf.set_idle_timer_ms=700
 persist.vendor.dc_backlight.enable=false
 ro.vendor.cwb.timeout=450
 ro.vendor.display.adaptive_hdr.enable=true
