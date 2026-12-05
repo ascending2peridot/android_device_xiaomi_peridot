@@ -16,5 +16,12 @@ bluetooth.profile.map.server.enabled=true
 bluetooth.profile.opp.enabled=true
 bluetooth.profile.pbap.server.enabled=true
 
+# Dexopt
+pm.dexopt.ab-ota=speed
+pm.dexopt.bg-dexopt=speed
+pm.dexopt.boot-after-mainline-update=speed
+pm.dexopt.boot-after-ota=speed
+pm.dexopt.first-boot=speed-profile
+
 # Media
 media.stagefright.audio.deep=true

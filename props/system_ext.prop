@@ -14,13 +14,13 @@ ro.bluetooth.leaudio_offload.supported=true
 
 # Dex2oat
 dalvik.vm.dex2oat64.enabled=true
-dalvik.vm.systemservercompilerfilter=speed 
-dalvik.vm.systemuicompilerfilter=speed 
+dalvik.vm.systemservercompilerfilter=speed
+dalvik.vm.systemuicompilerfilter=speed
 dalvik.vm.boot-dex2oat-cpu-set=0,1,2,3,4,5,6,7
 dalvik.vm.boot-dex2oat-threads=8
 dalvik.vm.restore-dex2oat-cpu-set=3,4,5,6,7
 dalvik.vm.restore-dex2oat-threads=5
 dalvik.vm.dex2oat-cpu-set=3,4,5,6,7
 dalvik.vm.dex2oat-threads=5
-dalvik.vm.background-dex2oat-cpu-set=0,1,2
-dalvik.vm.background-dex2oat-threads=3
+dalvik.vm.background-dex2oat-cpu-set=0,1,2,3,4,5
+dalvik.vm.background-dex2oat-threads=6
