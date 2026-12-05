@@ -1,0 +1,1 @@
+allow platform_app_all { proc_pressure_cpu proc_pressure_io proc_pressure_mem }:file r_file_perms;
