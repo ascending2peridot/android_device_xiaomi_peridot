@@ -7,6 +7,7 @@ audio.deep_buffer.media=true
 audio.offload.video=true
 debug.c2.use_dmabufheaps=1
 persist.vendor.audio.auto.scenario=true
+persist.vendor.audio.debugLevel=1
 persist.vendor.audio.induce_crash=false
 persist.vendor.audio.misound.disable=true
 persist.vendor.audio.misoundasc=true
