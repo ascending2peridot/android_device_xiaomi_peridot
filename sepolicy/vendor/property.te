@@ -1,4 +1,5 @@
 vendor_restricted_prop(vendor_fp_info_prop)
+vendor_restricted_prop(vendor_camera_aiie_prop)
 vendor_public_prop(vendor_displayfeature_prop)
 vendor_public_prop(vendor_panel_info_prop)
 vendor_public_prop(vendor_camera_sensor_prop)
