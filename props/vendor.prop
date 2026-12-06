@@ -84,7 +84,6 @@ persist.sys.fuse.passthrough.enable=true
 
 # Graphics
 debug.angle.feature_overrides_enabled=preferLinearFilterForYUV:mapUnspecifiedColorSpaceToPassThrough
-debug.egl.hw=0
 debug.sf.auto_latch_unsignaled=0
 debug.sf.disable_client_composition_cache=0
 debug.sf.early.app.duration=13666666
@@ -94,7 +93,6 @@ debug.sf.earlyGl.sf.duration=12333333
 debug.sf.enable_gl_backpressure=1
 debug.sf.enable_transaction_tracing=false
 debug.sf.frame_rate_multiple_threshold=120
-debug.sf.hw=0
 debug.sf.late.app.duration=13666666
 debug.sf.late.sf.duration=12333333
 debug.sf.predict_hwc_composition_strategy=0
@@ -182,7 +180,7 @@ persist.vendor.radio.enableadvancedscan=true
 persist.vendor.radio.procedure_bytes=SKIP
 persist.vendor.radio.sib16_support=1
 persist.vendor.rcs.singlereg.feature=1
-ro.com.android.dataroaming=true
+ro.com.android.dataroaming=false
 ro.vendor.radio.build_profile=miui
 ro.vendor.radio.build_region=global
 
