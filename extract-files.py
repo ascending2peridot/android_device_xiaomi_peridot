@@ -508,6 +508,13 @@ blob_fixups: blob_fixups_user_type = {
         'vendor/lib64/libqms_client.so',
     ): blob_fixup()
         .add_needed('libbinder_shim.so'),
+    'vendor/lib64/libCneAppJni.so': blob_fixup()
+        # Pass own=true to android.os.NativeHandle in AidlClient::requestNatKeepAlive
+        # so NativeAidlServerCallback.requestNatKeepAlive() closes the dup'd UDP/4500 FD
+        .sig_replace(
+            'e3 03 19 aa e4 03 1a aa e5 03 1f 2a ef 01 00 94 f9 03 00 aa e0 03 16 aa',
+            'e3 03 19 aa e4 03 1a aa 25 00 80 52 ef 01 00 94 f9 03 00 aa e0 03 16 aa',
+        ),
     'vendor/lib64/libqcodec2_core.so': blob_fixup()
         .add_needed('libcodec2_shim.so'),
     'vendor/lib64/libqcrilNrVoiceModule.so': blob_fixup()

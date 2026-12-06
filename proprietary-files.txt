@@ -199,7 +199,8 @@ vendor/lib64/vendor.xiaomi.sensor.citsensorservice-V1-ndk.so
 vendor/lib64/xiaomi.system.hypsys.common-V1-ndk.so
 
 # CNE
-vendor/app/CneApp/CneApp.apk;REQUIRED=CneApp.libvndfwk_detect_jni.qti_vendor_symlink
+# Patched: close NativeHandle/PFD on all paths (FD leak) & deduplicate Dual-SIM NAT-T keepalive slots
+vendor/app/CneApp/CneApp.apk;REQUIRED=CneApp.libvndfwk_detect_jni.qti_vendor_symlink|a3575959bdb9a65fb4bc1c59c7ec0aa5c2d664cb
 vendor/bin/cnd
 vendor/bin/qms
 vendor/etc/default-permissions/com.qualcomm.qti.cne.xml
