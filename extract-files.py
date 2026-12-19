@@ -490,6 +490,9 @@ blob_fixups: blob_fixups_user_type = {
         ),
     'vendor/etc/clstc_config_library.xml': blob_fixup()
         .regex_replace(r'<library>\s*<name>libdolbyclstc[\s\S]*?</library>', ''),
+    'vendor/etc/init/libxiaomi_qcril.rc': blob_fixup()
+        .regex_replace(r'(?m)^#withresult[\s\S]*?start mtb_start_modem_crash\n\n?', '')
+        .regex_replace(r'(?m)^service exec-debug-diag[\s\S]*?start exec-debug-diag\n\n?', ''),
     'vendor/etc/seccomp_policy/c2audio.vendor.ext-arm64.policy': blob_fixup()
         .add_line_if_missing('setsockopt: 1'),
     'vendor/etc/vintf/manifest/c2_manifest_vendor.xml': blob_fixup()
