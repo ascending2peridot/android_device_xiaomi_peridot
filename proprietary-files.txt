@@ -1,4 +1,4 @@
-# All unpinned blobs below are extracted from peridot OS3.0.6.0.WNPMIXM - peridot_global-ota_full-OS3.0.6.0.WNPMIXM
+# All unpinned blobs below are extracted from peridot OS4.0.1.0.XNPEUXM
 
 # ACDB
 odm/etc/acdbdata/Fluence/Fluence_acdb_cal.acdb
@@ -614,11 +614,6 @@ odm/etc/camera/xiaomi/thirdpartyjpegsnapshot.json
 odm/etc/camera/xiaomi/thirdpartyrawsupernightjpeg.json
 odm/etc/camera/xiaomi/thirdpartyrawsupernightyuv.json
 odm/etc/camera/xiaomi/thirdpartysnapshot.json
-odm/etc/camera/xiaomi/watermark/LG1055-Light.ttf
-odm/etc/camera/xiaomi/watermark/MiSansVF-Simple-Bold.ttf
-odm/etc/camera/xiaomi/watermark/MiSansVF.ttf
-odm/etc/camera/xiaomi/watermark/ic_cv_logo.png
-odm/etc/camera/xiaomi/watermark/ic_cv_logo_p3.png
 odm/etc/camera/xiaomiSceneDetection.xml
 odm/etc/camera/xmi_slmt_4x_1080p.dlc
 odm/etc/camera/xmi_slmt_4x_720p.dlc
@@ -767,7 +762,6 @@ odm/lib64/camera/plugins/com.xiaomi.plugin.sr.so
 odm/lib64/camera/plugins/com.xiaomi.plugin.swflip.so
 odm/lib64/camera/plugins/com.xiaomi.plugin.swjpegencode.so
 odm/lib64/camera/plugins/com.xiaomi.plugin.tsskinbeautifier.so
-odm/lib64/camera/plugins/com.xiaomi.plugin.watermark.so
 odm/lib64/camx.device-impl.so
 odm/lib64/camx.provider-impl.so
 odm/lib64/com.qti.camx.chiiqutils.so
@@ -926,7 +920,6 @@ odm/lib64/libmialgoengine.so
 odm/lib64/libmialgoenginecustom.so
 odm/lib64/libmibokeh_845_video.so;DISABLE_CHECKELF
 odm/lib64/libmicamera_adapter.so
-odm/lib64/libminikin.xiaomi.so
 odm/lib64/libmiocr.so
 odm/lib64/libmiphone_capture_bokeh.so
 odm/lib64/libmiphone_capture_depth.so
@@ -1277,7 +1270,7 @@ vendor/lib64/vendor.qti.hardware.qseecom@1.0.so
 
 # DRM Widevine
 odm/lib64/libwvkeybox.so
-vendor/apex/com.google.android.widevine.nonupdatable.apex
+vendor/apex/com.google.android.widevine.lazy.apex
 vendor/lib64/liboemcrypto.so
 vendor/lib64/libtrustedapploader.so
 
@@ -1748,7 +1741,6 @@ vendor/lib64/vendor.qti.hardware.ListenSoundModel@1.0.so
 
 # Media
 system_ext/lib64/libmmosal.so
-system_ext/lib64/libmmparser_lite.so
 vendor/bin/hw/vendor.qti.media.c2@1.0-service
 vendor/bin/hw/vendor.qti.media.c2audio@1.0-service
 vendor/etc/init/init.qti.media.rc
@@ -1879,16 +1871,8 @@ vendor/lib64/vendor.qti.qccvndhal_aidl-V1-ndk.so;MODULE_SUFFIX=_vendor
 vendor/lib64/vendor.qti.qccvndhal_aidl-halimpl.so
 
 # QESDK
-system_ext/app/FrameworksUtilsSysService/FrameworksUtilsSysService.apk
 system_ext/etc/vintf/manifest/vendor.qti.qesdsys.service.xml
 system_ext/lib64/libqesdk_ndk_platform.qti.so
-vendor/bin/qesdk-manager
-vendor/bin/qesdk-secmanager
-vendor/etc/init/qesdk-manager.rc
-vendor/etc/init/qesdk-secmanager.rc
-vendor/etc/seccomp_policy/qesdk.policy
-vendor/etc/seccomp_policy/qesdksec.policy
-vendor/etc/vintf/manifest/qesdk-manager.xml
 vendor/lib64/liblocation_qesdk.so
 vendor/lib64/libqesdk2_0.so
 vendor/lib64/libqesdk_manager.so
@@ -1968,8 +1952,7 @@ product/framework/uimgbalibrary.jar
 product/framework/uimgbamanagerlibrary.jar
 product/framework/uimservicelibrary.jar
 system/etc/sysconfig/qti_whitelist.xml
-system_ext/app/AtFwd2/AtFwd2.apk
-system_ext/app/QtiTelephonyService/QtiTelephonyService.apk
+system_ext/app/atfwd/atfwd.apk
 system_ext/etc/permissions/qcrilhook.xml
 system_ext/etc/permissions/qti_permissions.xml
 system_ext/etc/permissions/telephony_system-ext_privapp-permissions-qti.xml
@@ -1995,7 +1978,7 @@ system_ext/lib64/lib-imsvideocodec.so
 system_ext/lib64/lib-imsvt.so
 system_ext/lib64/lib-imsvtextutils.so
 system_ext/lib64/lib-imsvtutils.so
-system_ext/lib64/libimscamera_jni.so;SYMLINK=system_ext/priv-app/ims/lib/arm64/libimscamera_jni.so
+system_ext/lib64/libSurfaceUtil_jni.so;SYMLINK=system_ext/priv-app/ims/lib/arm64/libSurfaceUtil_jni.so
 system_ext/lib64/libimsmedia_jni.so;SYMLINK=system_ext/priv-app/ims/lib/arm64/libimsmedia_jni.so
 system_ext/lib64/vendor.qti.ImsRtpService-V1-ndk.so
 system_ext/lib64/vendor.qti.ImsRtpService-V2-ndk.so

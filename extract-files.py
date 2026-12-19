@@ -158,8 +158,12 @@ def lib_fixup_odm_suffix(lib: str, partition: str, *args, **kwargs):
 def lib_fixup_vendor_suffix(lib: str, partition: str, *args, **kwargs):
     return f'{lib}_{partition}' if partition == 'vendor' else None
 
+def lib_fixup_protobuf_cpp_full(lib: str, partition: str, *args, **kwargs):
+    return 'libprotobuf-cpp-full'
+
 lib_fixups: lib_fixups_user_type = {
     **lib_fixups,
+    'libprotobuf-cpp-full-6.33.5': lib_fixup_protobuf_cpp_full,
     (
         'sqlite3',
         'libqshcamera',
@@ -181,11 +185,6 @@ blob_fixups: blob_fixups_user_type = {
         .regex_replace(r'\$\{ro\.boot\.vendor\.qspa:-default\}', 'default'),
     'system_ext/etc/vintf/manifest/vendor.qti.qesdsys.service.xml': blob_fixup()
         .regex_replace(r'(?s)^.*?(?=<manifest)', ''),
-    'system_ext/lib64/vendor.qti.hardware.qccsyshal@1.2-halimpl.so': blob_fixup()
-        .replace_needed(
-            'libprotobuf-cpp-full.so',
-            'libprotobuf-cpp-full-21.7.so'
-    ),
     'odm/bin/hw/vendor.xiaomi.sensor.citsensorservice.aidl': blob_fixup()
         .replace_needed(
             'libtinyxml2.so',
@@ -217,28 +216,28 @@ blob_fixups: blob_fixups_user_type = {
         )
         # Silence per-cycle CWB logs (PostBuffer, NotifyCWBStatus, ProcessCWBStatus)
         .sig_replace(
-            'a1 fd ff 90 21 6c 1c 91 62 fd ff d0 42 c0 2b 91 e0 03 16 aa e3 03 1c 2a 00 01 3f d6',
-            'a1 fd ff 90 21 6c 1c 91 62 fd ff d0 42 c0 2b 91 e0 03 16 aa e3 03 1c 2a 1f 20 03 d5',
+            'a1 fd ff 90 21 28 1e 91 62 fd ff d0 42 18 2c 91 e0 03 16 aa e3 03 1c 2a 00 01 3f d6',
+            'a1 fd ff 90 21 28 1e 91 62 fd ff d0 42 18 2c 91 e0 03 16 aa e3 03 1c 2a 1f 20 03 d5',
         )
         .sig_replace(
-            'e0 03 18 aa a1 fa ff d0 21 ec 32 91 82 fa ff d0 42 74 3f 91 e3 03 1b 2a 00 01 3f d6',
-            'e0 03 18 aa a1 fa ff d0 21 ec 32 91 82 fa ff d0 42 74 3f 91 e3 03 1b 2a 1f 20 03 d5',
+            'e0 03 18 aa a1 fa ff d0 21 44 33 91 82 fa ff d0 42 84 3f 91 e3 03 1b 2a 00 01 3f d6',
+            'e0 03 18 aa a1 fa ff d0 21 44 33 91 82 fa ff d0 42 84 3f 91 e3 03 1b 2a 1f 20 03 d5',
         )
         .sig_replace(
-            '61 fa ff d0 21 58 2a 91 a2 fa ff f0 42 d4 38 91 e0 03 14 aa e3 0f 40 b9 00 01 3f d6',
-            '61 fa ff d0 21 58 2a 91 a2 fa ff f0 42 d4 38 91 e0 03 14 aa e3 0f 40 b9 1f 20 03 d5',
+            '61 fa ff d0 21 ec 2b 91 a2 fa ff f0 42 d0 39 91 e0 03 14 aa e3 0f 40 b9 00 01 3f d6',
+            '61 fa ff d0 21 ec 2b 91 a2 fa ff f0 42 d0 39 91 e0 03 14 aa e3 0f 40 b9 1f 20 03 d5',
         ),
     'vendor/lib64/libsdmcore.so': blob_fixup()
         # Silence per-cycle CompManager::NotifyCwbDone log
         .sig_replace(
-            'a1 fc ff b0 21 08 24 91 a2 fc ff d0 42 a0 38 91 e0 03 17 aa e3 03 14 2a 00 01 3f d6',
-            'a1 fc ff b0 21 08 24 91 a2 fc ff d0 42 a0 38 91 e0 03 17 aa e3 03 14 2a 1f 20 03 d5',
+            'a1 fc ff 90 21 e4 25 91 a2 fc ff b0 42 20 3b 91 e0 03 17 aa e3 03 14 2a 00 01 3f d6',
+            'a1 fc ff 90 21 e4 25 91 a2 fc ff b0 42 20 3b 91 e0 03 17 aa e3 03 14 2a 1f 20 03 d5',
         ),
     'vendor/lib64/libsdmdal.so': blob_fixup()
         # Silence per-cycle HWDeviceDRM::SetupConcurrentWriteback teardown log
         .sig_replace(
-            '41 fe ff b0 21 e4 27 91 42 fe ff d0 42 18 00 91 e0 03 13 aa 00 01 3f d6',
-            '41 fe ff b0 21 e4 27 91 42 fe ff d0 42 18 00 91 e0 03 13 aa 1f 20 03 d5',
+            '41 fe ff b0 21 40 27 91 42 fe ff b0 42 74 3f 91 e0 03 13 aa 00 01 3f d6',
+            '41 fe ff b0 21 40 27 91 42 fe ff b0 42 74 3f 91 e0 03 13 aa 1f 20 03 d5',
         ),
     (
         'odm/lib64/camera/plugins/com.xiaomi.plugin.anchor.so',
@@ -491,12 +490,8 @@ blob_fixups: blob_fixups_user_type = {
         ),
     'vendor/etc/clstc_config_library.xml': blob_fixup()
         .regex_replace(r'<library>\s*<name>libdolbyclstc[\s\S]*?</library>', ''),
-    'vendor/etc/seccomp_policy/atfwd@2.0.policy': blob_fixup()
-        .add_line_if_missing('lseek: 1'),
     'vendor/etc/seccomp_policy/c2audio.vendor.ext-arm64.policy': blob_fixup()
         .add_line_if_missing('setsockopt: 1'),
-    'vendor/etc/seccomp_policy/qesdksec.policy': blob_fixup()
-        .add_line_if_missing('lseek: 1'),
     'vendor/etc/vintf/manifest/c2_manifest_vendor.xml': blob_fixup()
         .regex_replace('.+DOLBY.+\n', ''),
     (
