@@ -93,9 +93,9 @@ if [ -d /proc/sys/walt ]; then
 	echo 35 > /proc/sys/walt/sched_min_task_util_for_colocation
 	echo 20000000 > /proc/sys/walt/sched_coloc_downmigrate_ns
 	echo 0 > /proc/sys/walt/sched_coloc_busy_hysteresis_enable_cpus
-	echo 8500000 8500000 8500000 5000000 5000000 5000000 5000000 2000000 > /proc/sys/walt/sched_util_busy_hyst_cpu_ns
+	echo 5000000 5000000 5000000 5000000 5000000 5000000 5000000 2000000 > /proc/sys/walt/sched_util_busy_hyst_cpu_ns
 	echo 255 > /proc/sys/walt/sched_util_busy_hysteresis_enable_cpus
-	echo 1 1 1 15 15 15 15 15 > /proc/sys/walt/sched_util_busy_hyst_cpu_util
+	echo 10 10 10 15 15 15 15 15 > /proc/sys/walt/sched_util_busy_hyst_cpu_util
 	echo 40 > /proc/sys/walt/sched_cluster_util_thres_pct
 	echo 30 > /proc/sys/walt/sched_idle_enough
 	echo 10 > /proc/sys/walt/sched_ed_boost

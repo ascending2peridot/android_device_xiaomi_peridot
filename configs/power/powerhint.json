@@ -17,8 +17,8 @@
       "Name": "CpuMaxFreq",
       "Path": "/sys/kernel/msm_performance/parameters/cpu_max_freq",
       "Values": [
+        "0:1344000 1:1344000 2:1344000 3:1824000 4:1824000 5:1824000 6:1824000 7:1900800",
         "0:1593600 1:1593600 2:1593600 3:1824000 4:1824000 5:1824000 6:1824000 7:1900800",
-        "0:1708800 1:1708800 2:1708800 3:1920000 4:1920000 5:1920000 6:1920000 7:2150400",
         "0:1708800 1:1708800 2:1708800 3:2073600 4:2073600 5:2073600 6:2073600 7:2150400",
         "0:9999999 1:9999999 2:9999999 3:9999999 4:9999999 5:9999999 6:9999999 7:9999999"
       ],
@@ -388,7 +388,31 @@
       "PowerHint": "DISPLAY_INACTIVE",
       "Node": "CpuMaxFreq",
       "Duration": 0,
-      "Value": "0:1708800 1:1708800 2:1708800 3:1920000 4:1920000 5:1920000 6:1920000 7:2150400"
+      "Value": "0:1344000 1:1344000 2:1344000 3:1824000 4:1824000 5:1824000 6:1824000 7:1900800"
+    },
+    {
+      "PowerHint": "DISPLAY_INACTIVE",
+      "Node": "DDRSampleMs",
+      "Duration": 0,
+      "Value": "33"
+    },
+    {
+      "PowerHint": "DISPLAY_INACTIVE",
+      "Node": "LLCCSampleMs",
+      "Duration": 0,
+      "Value": "33"
+    },
+    {
+      "PowerHint": "DISPLAY_INACTIVE",
+      "Node": "BGUclampMax",
+      "Duration": 0,
+      "Value": "25"
+    },
+    {
+      "PowerHint": "DISPLAY_INACTIVE",
+      "Node": "SysBGUclampMax",
+      "Duration": 0,
+      "Value": "25"
     },
     {
       "PowerHint": "GAME",
