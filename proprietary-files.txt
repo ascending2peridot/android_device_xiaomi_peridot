@@ -199,8 +199,9 @@ vendor/lib64/vendor.xiaomi.sensor.citsensorservice-V1-ndk.so
 vendor/lib64/xiaomi.system.hypsys.common-V1-ndk.so
 
 # CNE
-# Patched: close NativeHandle/PFD on all paths (FD leak) & deduplicate Dual-SIM NAT-T keepalive slots
-vendor/app/CneApp/CneApp.apk;REQUIRED=CneApp.libvndfwk_detect_jni.qti_vendor_symlink|a3575959bdb9a65fb4bc1c59c7ec0aa5c2d664cb
+# Patched: close NativeHandle/PFD on all paths (FD leak), deduplicate Dual-SIM NAT-T keepalive slots,
+# and deduplicate DefaultNetworkInfoRelay.onCapabilitiesChanged IPC when default network type is unchanged
+vendor/app/CneApp/CneApp.apk;REQUIRED=CneApp.libvndfwk_detect_jni.qti_vendor_symlink|6dc5e10b0fad67ac8f6e3d9154f7671f0caf6706
 vendor/bin/cnd
 vendor/bin/qms
 vendor/etc/default-permissions/com.qualcomm.qti.cne.xml
@@ -1988,7 +1989,8 @@ system_ext/lib64/vendor.qti.imsrtpservice@3.1.so
 system_ext/priv-app/QtiTelephony/QtiTelephony.apk;REQUIRED=QtiTelephonyCompat
 system_ext/priv-app/ims/ims.apk;REQUIRED=QtiTelephonyCompat
 system_ext/priv-app/qcrilmsgtunnel/qcrilmsgtunnel.apk
-vendor/app/IWlanService/IWlanService.apk
+# Patched: strip unsupported QNS APN bits (e.g. standalone HIPRI 0x10) before updateQualifiedNetworkTypes
+vendor/app/IWlanService/IWlanService.apk|ce1e76ca05ca86bd329d90d776dfe2bb0fcbaec9
 vendor/bin/ATFWD-daemon
 vendor/bin/adpl
 vendor/bin/hw/qcrilNrd

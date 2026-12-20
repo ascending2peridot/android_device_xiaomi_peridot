@@ -63,6 +63,11 @@ ro.bluetooth.a2dp_offload.supported=true
 camera.disable_zsl_mode=true
 ro.camera.enableCamera1MaxZsl=1
 
+# CNE
+persist.vendor.cne.feature=1
+persist.vendor.cne.rat.wlan.chip.oem=WCN
+persist.vendor.mwqem.enable=0
+
 # DPM
 persist.vendor.dpm.vndr.feature=1
 persist.vendor.dpm.vndr.halservice.enable=1
@@ -173,7 +178,14 @@ persist.vendor.qcomsysd.enabled=1
 # Radio
 keyguard.no_require_sim=true
 persist.radio.multisim.config=dsds
+persist.vendor.ims.disableADBLogs=1
+persist.vendor.ims.disableDebugDataPathLogs=1
+persist.vendor.ims.disableDebugLogs=1
+persist.vendor.ims.disableIMSLogs=1
+persist.vendor.ims.disableQXDMLogs=1
+persist.vendor.radio.add_power_save=1
 persist.vendor.radio.apm_sim_not_pwdn=1
+persist.vendor.radio.atfwd.start=false
 persist.vendor.radio.custom_ecc=1
 persist.vendor.radio.enableadvancedscan=true
 persist.vendor.radio.procedure_bytes=SKIP
