@@ -7,10 +7,11 @@
         "0:1344000 1:1344000 2:1344000 3:1497600 4:1497600 5:1497600 6:1497600 7:1900800",
         "0:1344000 1:1344000 2:1344000 3:1497600 4:1497600 5:1497600 6:1497600 7:1651200",
         "0:1228800 1:1228800 2:1228800 3:1286400 4:1286400 5:1286400 6:1286400 7:1651200",
-        "0:1113600 1:1113600 2:1113600 3:940800 4:940800 5:940800 6:940800 7:0",
+        "0:1228800 1:1228800 2:1228800 3:1286400 4:1286400 5:1286400 6:1286400 7:1459200",
+        "0:902400 1:902400 2:902400 3:0 4:0 5:0 6:0 7:0",
         "0:0 1:0 2:0 3:0 4:0 5:0 6:0 7:0"
       ],
-      "DefaultIndex": 4,
+      "DefaultIndex": 5,
       "ResetOnInit": true
     },
     {
@@ -64,7 +65,7 @@
       "Values": [
         "33",
         "16",
-        "4"
+        "8"
       ],
       "DefaultIndex": 2,
       "ResetOnInit": true
@@ -75,7 +76,7 @@
       "Values": [
         "33",
         "16",
-        "4"
+        "8"
       ],
       "DefaultIndex": 2,
       "ResetOnInit": true
@@ -156,11 +157,12 @@
       "Path": "/dev/cpuctl/top-app/cpu.uclamp.min",
       "Values": [
         "50",
+        "30",
         "25",
-        "10",
+        "5",
         "0"
       ],
-      "DefaultIndex": 3,
+      "DefaultIndex": 4,
       "ResetOnInit": true
     },
     {
@@ -189,7 +191,7 @@
       "Values": [
         "25",
         "30",
-        "max"
+        "45"
       ],
       "DefaultIndex": 2,
       "ResetOnInit": true
@@ -232,25 +234,13 @@
       "PowerHint": "INTERACTION",
       "Node": "CpuMinFreq",
       "Duration": 0,
-      "Value": "0:1113600 1:1113600 2:1113600 3:940800 4:940800 5:940800 6:940800 7:0"
-    },
-    {
-      "PowerHint": "INTERACTION",
-      "Node": "DDRMinFreq",
-      "Duration": 0,
-      "Value": "768000"
-    },
-    {
-      "PowerHint": "INTERACTION",
-      "Node": "LLCCMinFreq",
-      "Duration": 0,
-      "Value": "466500"
+      "Value": "0:902400 1:902400 2:902400 3:0 4:0 5:0 6:0 7:0"
     },
     {
       "PowerHint": "INTERACTION",
       "Node": "TAUclampMin",
       "Duration": 0,
-      "Value": "10"
+      "Value": "5"
     },
     {
       "PowerHint": "INTERACTION",
@@ -261,92 +251,74 @@
     {
       "PowerHint": "LAUNCH",
       "Node": "CpuMinFreq",
-      "Duration": 1500,
-      "Value": "0:1344000 1:1344000 2:1344000 3:1497600 4:1497600 5:1497600 6:1497600 7:1900800"
+      "Duration": 800,
+      "Value": "0:1228800 1:1228800 2:1228800 3:1286400 4:1286400 5:1286400 6:1286400 7:1459200"
     },
     {
       "PowerHint": "LAUNCH",
       "Node": "DDRMinFreq",
-      "Duration": 1500,
-      "Value": "1555000"
+      "Duration": 800,
+      "Value": "768000"
     },
     {
       "PowerHint": "LAUNCH",
       "Node": "LLCCMinFreq",
-      "Duration": 1500,
-      "Value": "600000"
+      "Duration": 800,
+      "Value": "466500"
     },
     {
       "PowerHint": "LAUNCH",
       "Node": "SchedBoost",
-      "Duration": 1500,
+      "Duration": 800,
       "Value": "1"
     },
     {
       "PowerHint": "LAUNCH",
       "Node": "SchedMinTaskUtilForBoost",
-      "Duration": 1500,
+      "Duration": 800,
       "Value": "15"
     },
     {
       "PowerHint": "LAUNCH",
       "Node": "SchedMinTaskUtilForColocation",
-      "Duration": 1500,
+      "Duration": 800,
       "Value": "15"
     },
     {
       "PowerHint": "LAUNCH",
       "Node": "SchedMinTaskUtilForUclamp",
-      "Duration": 1500,
+      "Duration": 800,
       "Value": "0"
     },
     {
       "PowerHint": "LAUNCH",
       "Node": "TAUclampMin",
-      "Duration": 1500,
-      "Value": "50"
+      "Duration": 800,
+      "Value": "30"
     },
     {
       "PowerHint": "LAUNCH",
       "Node": "TALatencySensitive",
-      "Duration": 1500,
+      "Duration": 800,
       "Value": "1"
     },
     {
       "PowerHint": "LAUNCH",
       "Node": "FGUclampMin",
-      "Duration": 1500,
+      "Duration": 800,
       "Value": "15"
     },
     {
       "PowerHint": "LAUNCH",
       "Node": "BGUclampMax",
-      "Duration": 1500,
+      "Duration": 800,
       "Value": "30"
-    },
-    {
-      "PowerHint": "EXPENSIVE_RENDERING",
-      "Node": "GPUMinFreq",
-      "Duration": 0,
-      "Value": "500000000"
-    },
-    {
-      "PowerHint": "EXPENSIVE_RENDERING",
-      "Node": "TAUclampMin",
-      "Duration": 0,
-      "Value": "25"
     },
     {
       "PowerHint": "EXPENSIVE_RENDERING",
       "Node": "TALatencySensitive",
       "Duration": 0,
       "Value": "1"
-    },
-    {
-      "PowerHint": "EXPENSIVE_RENDERING",
-      "Node": "SchedMinTaskUtilForUclamp",
-      "Duration": 0,
-      "Value": "0"
     },
     {
       "PowerHint": "LOW_POWER",
@@ -695,10 +667,10 @@
     {
       "Name": "ADPF_DEFAULT",
       "PID_On": true,
-      "PID_Po": 2.0,
+      "PID_Po": 1.2,
       "PID_Pu": 0.6,
       "PID_I": 0.001,
-      "PID_I_Init": 150,
+      "PID_I_Init": 80,
       "PID_I_High": 512,
       "PID_I_Low": -30,
       "PID_Do": 500.0,
@@ -707,10 +679,10 @@
       "SamplingWindow_I": 0,
       "SamplingWindow_D": 1,
       "UclampMin_On": true,
-      "UclampMin_Init": 100,
-      "UclampMin_LoadUp": 256,
-      "UclampMin_LoadReset": 256,
-      "UclampMin_High": 512,
+      "UclampMin_Init": 64,
+      "UclampMin_LoadUp": 128,
+      "UclampMin_LoadReset": 128,
+      "UclampMin_High": 256,
       "UclampMin_Low": 0,
       "ReportingRateLimitNs": 8333333,
       "TargetTimeFactor": 1.0,
