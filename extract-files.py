@@ -190,24 +190,6 @@ blob_fixups: blob_fixups_user_type = {
         ),
     'system_ext/etc/vintf/manifest/vendor.qti.qesdsys.service.xml': blob_fixup()
         .regex_replace(r'(?s)^.*?(?=<manifest)', ''),
-    'odm/bin/hw/vendor.xiaomi.sensor.citsensorservice.aidl': blob_fixup()
-        .replace_needed(
-            'libtinyxml2.so',
-            'libtinyxml2-v34.so',
-        )
-        # Silence per-cycle CWB log spam (request dump start, handle id, NotifyCWBBufferDone)
-        .sig_replace(
-            '63 f2 40 b9 80 00 80 52 e1 03 16 aa e2 03 17 aa b4 48 00 94',
-            '63 f2 40 b9 80 00 80 52 e1 03 16 aa e2 03 17 aa 1f 20 03 d5',
-        )
-        .sig_replace(
-            'ec 1b 00 b9 eb 13 00 b9 ea 0b 00 b9 e9 03 00 b9 9b 4b 00 94',
-            'ec 1b 00 b9 eb 13 00 b9 ea 0b 00 b9 e9 03 00 b9 1f 20 03 d5',
-        )
-        .sig_replace(
-            'f4 03 08 aa 31 47 00 94 60 2a 40 f9',
-            'f4 03 08 aa 1f 20 03 d5 60 2a 40 f9',
-        ),
     'odm/lib64/libclient2slpi.notifier.so': blob_fixup()
         # Silence per-cycle CWB trigger log
         .sig_replace(

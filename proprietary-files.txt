@@ -190,13 +190,8 @@ vendor/lib64/libcdsprpc.so
 vendor/lib64/libmdsprpc.so
 vendor/lib64/libsdsprpc.so
 
-# CIT Sensor
-odm/bin/hw/vendor.xiaomi.sensor.citsensorservice.aidl;DISABLE_DEPS
-odm/etc/init/vendor.xiaomi.sensor.citsensorservice.aidl.rc
-odm/etc/vintf/manifest/vendor.xiaomi.sensor.citsensorservice.aidl.xml
+# CIT Sensor (daemon, -V1-ndk.so, .rc, .xml built clean-room in hardware/xiaomi/citsensor/; hypsys dropped)
 odm/lib64/libclient2slpi.notifier.so
-vendor/lib64/vendor.xiaomi.sensor.citsensorservice-V1-ndk.so
-vendor/lib64/xiaomi.system.hypsys.common-V1-ndk.so
 
 # CNE
 # Patched: close NativeHandle/PFD on all paths (FD leak), deduplicate Dual-SIM NAT-T keepalive slots,
