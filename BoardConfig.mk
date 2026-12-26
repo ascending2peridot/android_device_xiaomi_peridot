@@ -58,6 +58,8 @@ TARGET_NO_BOOTLOADER := true
 
 # Display
 TARGET_SCREEN_DENSITY := 480
+TARGET_PANEL_DIMENSION_HAS_EXTRA_PRECISION := true
+$(call soong_config_set_bool,qtidisplay,panel_dimension_extra_precision,true)
 
 # Filesystem
 TARGET_FS_CONFIG_GEN := $(DEVICE_PATH)/configs/config.fs

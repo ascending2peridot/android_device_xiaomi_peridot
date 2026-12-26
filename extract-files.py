@@ -190,50 +190,11 @@ blob_fixups: blob_fixups_user_type = {
         ),
     'system_ext/etc/vintf/manifest/vendor.qti.qesdsys.service.xml': blob_fixup()
         .regex_replace(r'(?s)^.*?(?=<manifest)', ''),
-    'odm/lib64/libclient2slpi.notifier.so': blob_fixup()
-        # Silence per-cycle CWB trigger log
-        .sig_replace(
-            '83 42 44 39 e2 ff ff d0 42 84 3c 91 80 00 80 52 e1 03 1f aa c8 04 00 94',
-            '83 42 44 39 e2 ff ff d0 42 84 3c 91 80 00 80 52 e1 03 1f aa 1f 20 03 d5',
-        ),
-    'vendor/bin/hw/vendor.qti.hardware.display.composer-service': blob_fixup()
-        .replace_needed(
-            'libtinyxml2.so',
-            'libtinyxml2-v34.so',
-        )
-        # Silence per-cycle CWB logs (PostBuffer, NotifyCWBStatus, ProcessCWBStatus)
-        .sig_replace(
-            'a1 fd ff 90 21 28 1e 91 62 fd ff d0 42 18 2c 91 e0 03 16 aa e3 03 1c 2a 00 01 3f d6',
-            'a1 fd ff 90 21 28 1e 91 62 fd ff d0 42 18 2c 91 e0 03 16 aa e3 03 1c 2a 1f 20 03 d5',
-        )
-        .sig_replace(
-            'e0 03 18 aa a1 fa ff d0 21 44 33 91 82 fa ff d0 42 84 3f 91 e3 03 1b 2a 00 01 3f d6',
-            'e0 03 18 aa a1 fa ff d0 21 44 33 91 82 fa ff d0 42 84 3f 91 e3 03 1b 2a 1f 20 03 d5',
-        )
-        .sig_replace(
-            '61 fa ff d0 21 ec 2b 91 a2 fa ff f0 42 d0 39 91 e0 03 14 aa e3 0f 40 b9 00 01 3f d6',
-            '61 fa ff d0 21 ec 2b 91 a2 fa ff f0 42 d0 39 91 e0 03 14 aa e3 0f 40 b9 1f 20 03 d5',
-        ),
-    'vendor/lib64/libsdmcore.so': blob_fixup()
-        # Silence per-cycle CompManager::NotifyCwbDone log
-        .sig_replace(
-            'a1 fc ff 90 21 e4 25 91 a2 fc ff b0 42 20 3b 91 e0 03 17 aa e3 03 14 2a 00 01 3f d6',
-            'a1 fc ff 90 21 e4 25 91 a2 fc ff b0 42 20 3b 91 e0 03 17 aa e3 03 14 2a 1f 20 03 d5',
-        ),
-    'vendor/lib64/libsdmdal.so': blob_fixup()
-        # Silence per-cycle HWDeviceDRM::SetupConcurrentWriteback teardown log
-        .sig_replace(
-            '41 fe ff b0 21 40 27 91 42 fe ff b0 42 74 3f 91 e0 03 13 aa 00 01 3f d6',
-            '41 fe ff b0 21 40 27 91 42 fe ff b0 42 74 3f 91 e0 03 13 aa 1f 20 03 d5',
-        ),
     (
         'odm/lib64/camera/plugins/com.xiaomi.plugin.anchor.so',
         'odm/lib64/com.qti.feature2.anchorsync.so',
-        'odm/lib64/hw/displayfeature.default.so',
         'vendor/lib64/libaudiocloudctrl.so',
-        'vendor/lib64/libdpps.so',
         'vendor/lib64/liblearningmodule.so',
-        'vendor/lib64/libsnapdragoncolor-manager.so',
     ): blob_fixup()
         .replace_needed(
             'libtinyxml2.so',
@@ -475,8 +436,6 @@ blob_fixups: blob_fixups_user_type = {
             '8b ae ec f2 29 01 0b ca 29 01 0a aa 89 07 00 b5 69 09 88 52',
             '8b ae ec f2 29 01 0b ca 29 01 0a aa 89 0f 00 b5 69 09 88 52',
         ),
-    'vendor/etc/clstc_config_library.xml': blob_fixup()
-        .regex_replace(r'<library>\s*<name>libdolbyclstc[\s\S]*?</library>', ''),
     'vendor/etc/init/libxiaomi_qcril.rc': blob_fixup()
         .regex_replace(r'(?m)^#withresult[\s\S]*?start mtb_start_modem_crash\n\n?', '')
         .regex_replace(r'(?m)^service exec-debug-diag[\s\S]*?start exec-debug-diag\n\n?', ''),
