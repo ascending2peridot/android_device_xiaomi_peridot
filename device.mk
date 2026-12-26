@@ -378,10 +378,9 @@ PRODUCT_PACKAGES += \
     sensor-notifier
 
 PRODUCT_PACKAGES += \
+    als-cwb-daemon \
     sensors.dynamic_sensor_hal \
-    sensors.xiaomi.v2 \
-    vendor.xiaomi.sensor.citsensorservice.aidl \
-    vendor.xiaomi.sensor.citsensorservice-V1-ndk
+    sensors.xiaomi.v2
 
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/sensors/hals.conf:$(TARGET_COPY_OUT_VENDOR)/etc/sensors/hals.conf \

@@ -42,8 +42,8 @@
 /(vendor|odm)/lib(64)?/libmiaio_head_seg\.so u:object_r:same_process_hal_file:s0
 /(vendor|odm)/lib(64)?/libmiphone_capture_bokeh\.so u:object_r:same_process_hal_file:s0
 
-# CIT Sensors
-/(odm|vendor/odm|vendor|system/vendor)/bin/hw/vendor.xiaomi.sensor.citsensorservice.aidl u:object_r:vendor_hal_citsensorservice_xiaomi_default_exec:s0
+# ALS CWB Daemon
+/(odm|vendor/odm)/bin/als-cwb-daemon u:object_r:vendor_als_cwb_daemon_exec:s0
 
 # Diag
 /data/vendor/modem(/.*)? u:object_r:vendor_modem_data_file:s0
