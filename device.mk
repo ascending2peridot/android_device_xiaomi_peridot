@@ -155,7 +155,6 @@ PRODUCT_PACKAGES += \
     vendor.qti.hardware.display.demura-V1-ndk.vendor
 
 PRODUCT_PACKAGES += \
-    init.qti.display_boot.rc \
     init.qti.display_boot.sh
 
 $(foreach display_id, 4630947195234848131 4630947033261136259 4630946545580055171, \
