@@ -384,8 +384,8 @@ PRODUCT_PACKAGES += \
 
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/sensors/hals.conf:$(TARGET_COPY_OUT_VENDOR)/etc/sensors/hals.conf \
-    $(LOCAL_PATH)/configs/citsensor/citsensor_white_model.bin:$(TARGET_COPY_OUT_ODM)/etc/sensors/config/citsensor_white_model.bin \
-    $(LOCAL_PATH)/configs/citsensor/citsensor_rgb_geom.bin:$(TARGET_COPY_OUT_ODM)/etc/sensors/config/citsensor_rgb_geom.bin
+    $(LOCAL_PATH)/configs/als-cwb/als_cwb_white_model.bin:$(TARGET_COPY_OUT_ODM)/etc/sensors/config/als_cwb_white_model.bin \
+    $(LOCAL_PATH)/configs/als-cwb/als_cwb_rgb_geom.bin:$(TARGET_COPY_OUT_ODM)/etc/sensors/config/als_cwb_rgb_geom.bin
 
 PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.sensor.accelerometer.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.sensor.accelerometer.xml \
