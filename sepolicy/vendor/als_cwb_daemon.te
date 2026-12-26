@@ -28,7 +28,8 @@ allow vendor_als_cwb_daemon self:cap_userns sys_nice;
 
 # HIDL ISensorManager@1.0 (system_server)
 allow vendor_als_cwb_daemon fwk_sensor_hwservice:hwservice_manager find;
-allow vendor_als_cwb_daemon system_server:binder { call transfer };
+binder_call(vendor_als_cwb_daemon, system_server)
+binder_call(system_server, vendor_als_cwb_daemon)
 
 # DisplayFeature / backlight / flatmode / calibration persistence
 allow vendor_als_cwb_daemon vendor_sysfs_data:file r_file_perms;
