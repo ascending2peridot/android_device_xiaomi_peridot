@@ -39,7 +39,6 @@ ro.vendor.display.ai_disp.enable=false
 ro.vendor.display.bl_lut_calib.enable=false
 ro.vendor.display.darkmode_dither.enable=true
 ro.vendor.display.dobly_dpu.enable=true
-ro.vendor.display.enable_unlock_insert_black_frame=true
 ro.vendor.display.kernel_recoder_enable=false
 ro.vendor.display.mi_calib.enable=true
 ro.vendor.display.nature_mode.enable=false
